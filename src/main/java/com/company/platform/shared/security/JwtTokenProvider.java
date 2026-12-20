@@ -62,6 +62,7 @@ public class JwtTokenProvider {
         Claims claims = Jwts.parser()
                 .verifyWith(signingKey)
                 .requireIssuer(properties.issuer())
+                .clock(() -> Date.from(clock.instant()))
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();

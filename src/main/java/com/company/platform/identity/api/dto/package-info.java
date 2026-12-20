@@ -1,2 +1,2 @@
-@org.springframework.modulith.NamedInterface("api")
+@org.springframework.modulith.NamedInterface("dto")
 package com.company.platform.identity.api.dto;

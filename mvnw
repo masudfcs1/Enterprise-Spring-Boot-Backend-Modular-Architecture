@@ -27,8 +27,9 @@ fi
 
 DIST_URL="$(grep '^distributionUrl=' "$MAVEN_WRAPPER_PROPS" | cut -d'=' -f2-)"
 DIST_NAME="$(basename "$DIST_URL" .zip)"
+MAVEN_FOLDER="${DIST_NAME%-bin}"
 WRAPPER_HOME="${MAVEN_USER_HOME:-$HOME/.m2}/wrapper/dists/$DIST_NAME"
-MVN_BIN="$WRAPPER_HOME/$DIST_NAME/bin/mvn"
+MVN_BIN="$WRAPPER_HOME/$MAVEN_FOLDER/bin/mvn"
 
 if [ ! -x "$MVN_BIN" ]; then
   mkdir -p "$WRAPPER_HOME"

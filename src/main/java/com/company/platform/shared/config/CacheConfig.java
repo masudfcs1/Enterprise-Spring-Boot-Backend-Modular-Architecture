@@ -18,7 +18,7 @@ import java.time.Duration;
 import java.util.Map;
 
 @Configuration
-@EnableCaching
+@EnableCaching(proxyTargetClass = true)
 public class CacheConfig {
 
     public static final String CACHE_USER_PROFILES = "userProfiles";

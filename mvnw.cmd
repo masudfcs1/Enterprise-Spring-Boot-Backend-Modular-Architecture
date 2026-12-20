@@ -15,8 +15,9 @@ for /f "usebackq tokens=1,* delims==" %%A in ("%PROPS%") do (
 
 for %%F in ("%DIST_URL%") do set "ZIP_NAME=%%~nxF"
 set "DIST_NAME=%ZIP_NAME:.zip=%"
+set "MAVEN_FOLDER=%DIST_NAME:-bin=%"
 set "WRAPPER_HOME=%USERPROFILE%\.m2\wrapper\dists\%DIST_NAME%"
-set "MVN_BIN=%WRAPPER_HOME%\%DIST_NAME%\bin\mvn.cmd"
+set "MVN_BIN=%WRAPPER_HOME%\%MAVEN_FOLDER%\bin\mvn.cmd"
 
 if not exist "%MVN_BIN%" (
     if not exist "%WRAPPER_HOME%" mkdir "%WRAPPER_HOME%"

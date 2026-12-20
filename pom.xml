@@ -35,7 +35,7 @@
                 <groupId>org.springframework.modulith</groupId>
                 <artifactId>spring-modulith-bom</artifactId>
                 <version>${spring-modulith.version}</version>
-                <type>pom</scope>
+                <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <dependency>
