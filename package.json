@@ -1,0 +1,27 @@
+{
+  "name": "enterprise-platform-prisma-tooling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prisma CLI schema definition and migration tooling ONLY for the Java Spring Boot modular monolith. No Node.js runtime server.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "prisma:validate": "prisma validate --config database/prisma/prisma.config.ts",
+    "prisma:format": "prisma format --config database/prisma/prisma.config.ts",
+    "prisma:generate": "prisma generate --config database/prisma/prisma.config.ts",
+    "prisma:migrate:dev": "prisma migrate dev --config database/prisma/prisma.config.ts",
+    "prisma:migrate:create": "prisma migrate dev --create-only --config database/prisma/prisma.config.ts",
+    "prisma:migrate:deploy": "prisma migrate deploy --config database/prisma/prisma.config.ts",
+    "prisma:migrate:status": "prisma migrate status --config database/prisma/prisma.config.ts",
+    "prisma:migrate:diff": "prisma migrate diff --from-schema-datasource database/prisma --to-schema-datamodel database/prisma --script",
+    "prisma:studio": "prisma studio --config database/prisma/prisma.config.ts",
+    "db:validate": "npm run prisma:validate && npm run prisma:format -- --check"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.7",
+    "prisma": "^6.19.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,53 @@
+// =============================================================================
+// User Module — Profiles & Account Preferences
+// =============================================================================
+// Cross-module link to identity.users is stored as a UUID column (user_id)
+// without sharing JPA entities across modules.
+
+enum ProfileStatus {
+  ACTIVE
+  ARCHIVED
+
+  @@map("profile_status")
+}
+
+model UserProfile {
+  id          String        @id @default(uuid()) @db.Uuid
+  userId      String        @unique @map("user_id") @db.Uuid
+  firstName   String        @map("first_name") @db.VarChar(100)
+  lastName    String        @map("last_name") @db.VarChar(100)
+  displayName String        @map("display_name") @db.VarChar(150)
+  bio         String?       @db.VarChar(1000)
+  avatarUrl   String?       @map("avatar_url") @db.VarChar(500)
+  phoneNumber String?       @map("phone_number") @db.VarChar(32)
+  jobTitle    String?       @map("job_title") @db.VarChar(120)
+  department  String?       @db.VarChar(120)
+  timezone    String        @default("UTC") @db.VarChar(64)
+  locale      String        @default("en-US") @db.VarChar(16)
+  status      ProfileStatus @default(ACTIVE)
+  version     BigInt        @default(0)
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  settings UserSettings?
+
+  @@index([displayName], map: "idx_user_profiles_display_name")
+  @@index([status], map: "idx_user_profiles_status")
+  @@map("user_profiles")
+}
+
+model UserSettings {
+  id                        String   @id @default(uuid()) @db.Uuid
+  profileId                 String   @unique @map("profile_id") @db.Uuid
+  theme                     String   @default("SYSTEM") @db.VarChar(32)
+  language                  String   @default("en") @db.VarChar(16)
+  emailNotificationsEnabled Boolean  @default(true) @map("email_notifications_enabled")
+  pushNotificationsEnabled  Boolean  @default(true) @map("push_notifications_enabled")
+  marketingOptIn            Boolean  @default(false) @map("marketing_opt_in")
+  twoFactorEnabled          Boolean  @default(false) @map("two_factor_enabled")
+  updatedAt                 DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  profile UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}

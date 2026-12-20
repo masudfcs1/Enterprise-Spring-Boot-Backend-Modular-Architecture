@@ -1,0 +1,19 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: validate
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.company.platform: DEBUG

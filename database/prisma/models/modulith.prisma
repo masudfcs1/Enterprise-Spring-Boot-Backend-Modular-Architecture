@@ -1,0 +1,17 @@
+// =============================================================================
+// Spring Modulith — Transactional Event Publication Registry
+// =============================================================================
+// Managed via Prisma Migrate so Spring Modulith's JDBC schema auto-init stays
+// disabled in all environments.
+
+model EventPublication {
+  id              String    @id @db.Uuid
+  listenerId      String    @map("listener_id") @db.VarChar(512)
+  eventType       String    @map("event_type") @db.VarChar(512)
+  serializedEvent String    @map("serialized_event") @db.Text
+  publicationDate DateTime  @map("publication_date") @db.Timestamptz(6)
+  completionDate  DateTime? @map("completion_date") @db.Timestamptz(6)
+
+  @@index([completionDate], map: "idx_event_publication_completion_date")
+  @@map("event_publication")
+}

@@ -1,0 +1,67 @@
+// =============================================================================
+// Organization Module — Multi-Tenant Foundation & Membership RBAC
+// =============================================================================
+
+enum OrganizationStatus {
+  ACTIVE
+  SUSPENDED
+  ARCHIVED
+
+  @@map("organization_status")
+}
+
+enum OrganizationRole {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+
+  @@map("organization_role")
+}
+
+enum MembershipStatus {
+  INVITED
+  ACTIVE
+  SUSPENDED
+  REMOVED
+
+  @@map("membership_status")
+}
+
+model Organization {
+  id          String             @id @default(uuid()) @db.Uuid
+  name        String             @db.VarChar(150)
+  slug        String             @unique @db.VarChar(120)
+  description String?            @db.VarChar(1000)
+  logoUrl     String?            @map("logo_url") @db.VarChar(500)
+  status      OrganizationStatus @default(ACTIVE)
+  ownerId     String             @map("owner_id") @db.Uuid
+  version     BigInt             @default(0)
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  members OrganizationMember[]
+
+  @@index([ownerId], map: "idx_organizations_owner_id")
+  @@index([status], map: "idx_organizations_status")
+  @@map("organizations")
+}
+
+model OrganizationMember {
+  id             String           @id @default(uuid()) @db.Uuid
+  organizationId String           @map("organization_id") @db.Uuid
+  userId         String           @map("user_id") @db.Uuid
+  role           OrganizationRole @default(MEMBER)
+  status         MembershipStatus @default(ACTIVE)
+  invitedBy      String?          @map("invited_by") @db.Uuid
+  joinedAt       DateTime         @default(now()) @map("joined_at") @db.Timestamptz(6)
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId], map: "uk_org_member_org_user")
+  @@index([userId], map: "idx_org_members_user_id")
+  @@index([organizationId, role], map: "idx_org_members_org_role")
+  @@map("organization_members")
+}

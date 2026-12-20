@@ -1,0 +1,19 @@
+// =============================================================================
+// Prisma Schema Entrypoint — Single Source of Truth for PostgreSQL DDL
+// =============================================================================
+// Prisma CLI is used STRICTLY for schema definition, validation, and migration
+// management. Runtime database access is performed exclusively by Java Spring
+// Boot (Spring Data JPA / Hibernate with ddl-auto=validate).
+//
+// Domain models are organized under ./models/*.prisma (multi-file schema).
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}

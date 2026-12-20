@@ -1,0 +1,38 @@
+// =============================================================================
+// Audit Module — Immutable Security, Activity & Entity Change Logs
+// =============================================================================
+
+enum AuditCategory {
+  AUTH
+  USER
+  ORGANIZATION
+  FILE
+  NOTIFICATION
+  SECURITY
+  SYSTEM
+
+  @@map("audit_category")
+}
+
+model AuditLog {
+  id             String        @id @default(uuid()) @db.Uuid
+  actorId        String?       @map("actor_id") @db.Uuid
+  actorEmail     String?       @map("actor_email") @db.VarChar(255)
+  organizationId String?       @map("organization_id") @db.Uuid
+  category       AuditCategory
+  action         String        @db.VarChar(128)
+  entityType     String        @map("entity_type") @db.VarChar(128)
+  entityId       String?       @map("entity_id") @db.VarChar(128)
+  description    String        @db.VarChar(1000)
+  metadata       String?       @db.Text
+  ipAddress      String?       @map("ip_address") @db.VarChar(64)
+  userAgent      String?       @map("user_agent") @db.VarChar(500)
+  correlationId  String?       @map("correlation_id") @db.VarChar(128)
+  occurredAt     DateTime      @default(now()) @map("occurred_at") @db.Timestamptz(6)
+
+  @@index([actorId, occurredAt], map: "idx_audit_logs_actor_occurred")
+  @@index([organizationId, occurredAt], map: "idx_audit_logs_org_occurred")
+  @@index([entityType, entityId], map: "idx_audit_logs_entity")
+  @@index([category, occurredAt], map: "idx_audit_logs_category_occurred")
+  @@map("audit_logs")
+}

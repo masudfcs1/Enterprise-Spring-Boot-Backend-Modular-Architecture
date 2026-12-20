@@ -1,0 +1,40 @@
+// =============================================================================
+// File Module — Storage Provider Abstraction & Metadata Catalog
+// =============================================================================
+
+enum StorageProvider {
+  LOCAL
+  S3
+
+  @@map("storage_provider")
+}
+
+enum FileStatus {
+  ACTIVE
+  DELETED
+
+  @@map("file_status")
+}
+
+model FileMetadata {
+  id               String          @id @default(uuid()) @db.Uuid
+  organizationId   String?         @map("organization_id") @db.Uuid
+  uploadedBy       String          @map("uploaded_by") @db.Uuid
+  originalFilename String          @map("original_filename") @db.VarChar(255)
+  storedFilename   String          @map("stored_filename") @db.VarChar(255)
+  storageKey       String          @unique @map("storage_key") @db.VarChar(500)
+  storageProvider  StorageProvider @map("storage_provider")
+  bucketName       String?         @map("bucket_name") @db.VarChar(128)
+  contentType      String          @map("content_type") @db.VarChar(128)
+  sizeBytes        BigInt          @map("size_bytes")
+  checksumSha256   String          @map("checksum_sha256") @db.VarChar(64)
+  status           FileStatus      @default(ACTIVE)
+  publicUrl        String?         @map("public_url") @db.VarChar(1000)
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  deletedAt        DateTime?       @map("deleted_at") @db.Timestamptz(6)
+
+  @@index([organizationId, status], map: "idx_file_metadata_org_status")
+  @@index([uploadedBy], map: "idx_file_metadata_uploaded_by")
+  @@index([createdAt], map: "idx_file_metadata_created_at")
+  @@map("file_metadata")
+}

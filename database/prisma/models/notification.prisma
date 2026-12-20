@@ -1,0 +1,64 @@
+// =============================================================================
+// Notification Module — In-App & Email Delivery + User Preferences
+// =============================================================================
+
+enum NotificationChannel {
+  IN_APP
+  EMAIL
+
+  @@map("notification_channel")
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+  READ
+
+  @@map("notification_status")
+}
+
+enum NotificationType {
+  WELCOME
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+  ORGANIZATION_INVITE
+  SECURITY_ALERT
+  SYSTEM
+
+  @@map("notification_type")
+}
+
+model Notification {
+  id             String              @id @default(uuid()) @db.Uuid
+  userId         String              @map("user_id") @db.Uuid
+  organizationId String?             @map("organization_id") @db.Uuid
+  type           NotificationType
+  channel        NotificationChannel
+  title          String              @db.VarChar(200)
+  body           String              @db.Text
+  metadata       String?             @db.Text
+  status         NotificationStatus  @default(PENDING)
+  sentAt         DateTime?           @map("sent_at") @db.Timestamptz(6)
+  readAt         DateTime?           @map("read_at") @db.Timestamptz(6)
+  failureReason  String?             @map("failure_reason") @db.VarChar(500)
+  createdAt      DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([userId, status], map: "idx_notifications_user_status")
+  @@index([userId, createdAt], map: "idx_notifications_user_created")
+  @@index([organizationId], map: "idx_notifications_org_id")
+  @@map("notifications")
+}
+
+model NotificationPreference {
+  id        String              @id @default(uuid()) @db.Uuid
+  userId    String              @map("user_id") @db.Uuid
+  type      NotificationType
+  channel   NotificationChannel
+  enabled   Boolean             @default(true)
+  updatedAt DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([userId, type, channel], map: "uk_notif_pref_user_type_channel")
+  @@index([userId], map: "idx_notif_prefs_user_id")
+  @@map("notification_preferences")
+}

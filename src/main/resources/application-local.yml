@@ -1,0 +1,27 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    password: ${DB_PASSWORD:platform_local_password}
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  cache:
+    type: simple
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+
+app:
+  security:
+    jwt:
+      # Local-only ephemeral dev secret; override via JWT_SECRET env var in all non-local environments.
+      secret: ${JWT_SECRET:bG9jYWwtZGV2LW9ubHktc2VjcmV0LWtleS1jaGFuZ2UtYmVmb3JlLXByb2QtMTIzNDU2Nzg5MA==}
+
+logging:
+  level:
+    com.company.platform: DEBUG
+    org.hibernate.SQL: DEBUG
