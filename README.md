@@ -7,7 +7,7 @@ Production-ready enterprise backend built with **Java 21**, **Spring Boot 3.4**,
 - **Prisma CLI** is the single source of truth for PostgreSQL schema definitions and migrations (`database/prisma/`).
 - **Spring Boot / Hibernate** performs all runtime database access with `hibernate.hbm2ddl.auto=validate` — Hibernate **never** generates or modifies DDL.
 - Flyway and Liquibase are explicitly disabled.
-- No Prisma Client runs inside Java, and no separate Node.js backend exists.
+- No Prisma Client runs inside Java, and no separate Node.js backend exists...
 
 ## Prerequisites
 
